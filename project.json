@@ -1,0 +1,20 @@
+{
+  "overview": "A bank-to-bank payment app where users can send money, earn commissions on every payment, and unlock rewards by completing onboarding tasks.",
+  "features": [
+    "Bank-to-bank payments with simulated flow",
+    "Commission earned on every payment sent",
+    "Earnings dashboard with commission breakdown",
+    "Newbie rewards checklist for onboarding tasks",
+    "Transaction history with payment receipts",
+    "User profile with balance and commission tracking"
+  ],
+  "category": "productivity",
+  "tags": [
+    "payments",
+    "banking",
+    "commissions",
+    "rewards",
+    "finance"
+  ],
+  "last_updated": "2026-04-08T14:50:12.752Z"
+}

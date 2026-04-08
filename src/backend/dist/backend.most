@@ -1,0 +1,200 @@
+// Version: 3.0.0
+type AccessControlState__491533869 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__605269027<Principal, UserRole__1054455867>
+  };
+type BankDetails__111011949 =
+  {
+    accountHolderName : Text;
+    accountNumber : Text;
+    bankName : Text;
+    routingNumber : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewbieTask__905261376 =
+  {
+    description : Text;
+    id : TaskId__985665481;
+    reward : RewardType__861695032;
+    title : Text
+  };
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldBankDetails__610453709 =
+  {
+    accountHolderName : Text;
+    accountNumber : Text;
+    bankName : Text;
+    routingNumber : Text
+  };
+type OldNewbieTask__302412202 =
+  {
+    description : Text;
+    id : TaskId__1072255398;
+    reward : OldRewardType__343318716;
+    title : Text
+  };
+type OldPaymentStatus__257022736 = {#completed; #failed; #pending};
+type OldPaymentType__1021648224 = {#BankTransfer; #MoneyOrder};
+type OldRewardType__343318716 =
+  {#bonusPoints : Nat; #commissionBoost : Float};
+type OldTransaction__963748675 =
+  {
+    amount : Nat;
+    commissionAmount : Nat;
+    id : TransactionId__14378916;
+    note : ?Text;
+    paymentType : OldPaymentType__1021648224;
+    recipientBankDetails : OldBankDetails__610453709;
+    sender : UserId__2049225;
+    status : OldPaymentStatus__257022736;
+    timestamp : Timestamp__817121181
+  };
+type OldUserProfile__416069324 =
+  {
+    var balance : Nat;
+    displayName : Text;
+    id : UserId__2049225;
+    var totalCommissionEarned : Nat
+  };
+type OldUserTaskProgress__659270034 =
+  {
+    completedAt : ?Timestamp__817121181;
+    rewardClaimed : Bool;
+    taskId : TaskId__1072255398;
+    userId : UserId__2049225
+  };
+type PaymentStatus__296016569 = {#completed; #failed; #pending};
+type PaymentType__716647387 = {#MoneyOrder};
+type ReferralCode__245308336 = Text;
+type ReferralRelationship__617150859 =
+  {
+    createdAt : Timestamp__519337500;
+    referredUserId : UserId__507416279;
+    referrerUserId : UserId__507416279
+  };
+type RewardType__861695032 = {#bonusPoints : Nat; #commissionBoost : Float};
+type TaskId__1072255398 = TaskId__207642484;
+type TaskId__207642484 = Nat;
+type TaskId__985665481 = TaskId__207642484;
+type Timestamp__131386122 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__519337500 = Timestamp__301639476;
+type Timestamp__817121181 = Timestamp__301639476;
+type TransactionId__138870153 = Nat;
+type TransactionId__14378916 = TransactionId__138870153;
+type TransactionId__247963330 = TransactionId__138870153;
+type Transaction__840863859 =
+  {
+    amount : Nat;
+    commissionAmount : Nat;
+    id : TransactionId__247963330;
+    note : ?Text;
+    paymentType : PaymentType__716647387;
+    recipientBankDetails : BankDetails__111011949;
+    sender : UserId__283363247;
+    status : PaymentStatus__296016569;
+    timestamp : Timestamp__131386122
+  };
+type UserId__158757552 = Principal;
+type UserId__2049225 = UserId__158757552;
+type UserId__283363247 = UserId__158757552;
+type UserId__507416279 = UserId__158757552;
+type UserProfile__355575798 =
+  {
+    var balance : Nat;
+    displayName : Text;
+    id : UserId__283363247;
+    var totalCommissionEarned : Nat
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+type UserTaskProgress__688559369 =
+  {
+    completedAt : ?Timestamp__131386122;
+    rewardClaimed : Bool;
+    taskId : TaskId__985665481;
+    userId : UserId__283363247
+  };
+actor ({
+  in accessControlState : AccessControlState__491533869;
+  in nextTransactionId : {var value : Nat};
+  in profiles : Map__605269027<UserId__2049225, OldUserProfile__416069324>;
+  in referralCodeIndex :
+    Map__605269027<ReferralCode__245308336, UserId__2049225>;
+  in referralRelationships : List__415060402<ReferralRelationship__617150859>;
+  in referrerEarnings : Map__605269027<UserId__2049225, Nat>;
+  in taskProgress : List__415060402<OldUserTaskProgress__659270034>;
+  in tasks : List__415060402<OldNewbieTask__302412202>;
+  in transactions : List__415060402<OldTransaction__963748675>;
+  in userReferralCodes :
+    Map__605269027<UserId__2049225, ReferralCode__245308336>
+}, {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable nextTransactionId : {var value : Nat};
+  stable profiles :
+    {
+      var root : Node__46230540<UserId__158757552, UserProfile__355575798>;
+      var size : Nat__490723111
+    };
+  stable referralCodeIndex :
+    {
+      var root : Node__46230540<ReferralCode__245308336, UserId__158757552>;
+      var size : Nat__490723111
+    };
+  stable referralRelationships :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ReferralRelationship__617150859]];
+      var elementIndex : Nat__490723111
+    };
+  stable referrerEarnings :
+    {
+      var root : Node__46230540<UserId__158757552, Nat>;
+      var size : Nat__490723111
+    };
+  stable taskProgress :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserTaskProgress__688559369]];
+      var elementIndex : Nat__490723111
+    };
+  stable tasks :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?NewbieTask__905261376]];
+      var elementIndex : Nat__490723111
+    };
+  stable transactions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Transaction__840863859]];
+      var elementIndex : Nat__490723111
+    };
+  stable userReferralCodes :
+    {
+      var root : Node__46230540<UserId__158757552, ReferralCode__245308336>;
+      var size : Nat__490723111
+    }
+}) ;

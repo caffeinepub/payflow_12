@@ -1,0 +1,119 @@
+type UserTaskProgress = 
+ record {
+   completedAt: opt Timestamp;
+   rewardClaimed: bool;
+   taskId: TaskId;
+   userId: UserId;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfilePublic = 
+ record {
+   balance: nat;
+   displayName: text;
+   id: UserId;
+   totalCommissionEarned: nat;
+ };
+type UserId = principal;
+type TransactionId = nat;
+type TransactionBreakdown = 
+ record {
+   amount: nat;
+   commissionAmount: nat;
+   paymentType: PaymentType;
+   status: PaymentStatus;
+   timestamp: Timestamp;
+   transactionId: TransactionId;
+ };
+type Transaction = 
+ record {
+   amount: nat;
+   commissionAmount: nat;
+   id: TransactionId;
+   note: opt text;
+   paymentType: PaymentType;
+   recipientBankDetails: BankDetails;
+   sender: UserId;
+   status: PaymentStatus;
+   timestamp: Timestamp;
+ };
+type Timestamp = int;
+type TaskId = nat;
+type RewardType = 
+ variant {
+   bonusPoints: nat;
+   commissionBoost: float64;
+ };
+type ReferralStats = 
+ record {
+   totalReferralEarnings: nat;
+   totalReferredFriends: nat;
+ };
+type ReferralFriendSummary = 
+ record {
+   friendId: UserId;
+   referralEarningsGenerated: nat;
+   totalPaymentsCount: nat;
+ };
+type PaymentType = variant {MoneyOrder;};
+type PaymentStatus = 
+ variant {
+   completed;
+   failed;
+   pending;
+ };
+type PaymentRequest = 
+ record {
+   amount: nat;
+   note: opt text;
+   paymentType: opt PaymentType;
+   recipientBankDetails: BankDetails;
+ };
+type NewbieTask = 
+ record {
+   description: text;
+   id: TaskId;
+   reward: RewardType;
+   title: text;
+ };
+type EarningsSummary = 
+ record {
+   referralEarnings: nat;
+   totalCommission: nat;
+   transactionCount: nat;
+   transactions: vec TransactionBreakdown;
+   userId: UserId;
+ };
+type BankDetails = 
+ record {
+   accountHolderName: text;
+   accountNumber: text;
+   bankName: text;
+   routingNumber: text;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  applyReferralCode: (code: text) -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  claimTaskReward: (taskId: TaskId) -> ();
+  completePayment: (transactionId: TransactionId) -> ();
+  getAllTasks: () -> (vec NewbieTask) query;
+  getCallerUserProfile: () -> (opt UserProfilePublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyEarningsSummary: () -> (EarningsSummary) query;
+  getMyReferralCode: () -> (text);
+  getMyReferralStats: () -> (ReferralStats) query;
+  getMyReferrals: () -> (vec ReferralFriendSummary) query;
+  getMyTaskProgress: () -> (vec UserTaskProgress) query;
+  getMyTransactions: () -> (vec Transaction) query;
+  getTransaction: (transactionId: TransactionId) -> (opt Transaction) query;
+  getUserProfile: (userId: UserId) -> (opt UserProfilePublic) query;
+  initiatePayment: (request: PaymentRequest) -> (Transaction);
+  isCallerAdmin: () -> (bool) query;
+  markTaskViewed: (taskId: TaskId) -> ();
+  saveCallerUserProfile: (displayName: text) -> ();
+}
